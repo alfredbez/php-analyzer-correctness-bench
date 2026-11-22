@@ -90,7 +90,11 @@ def parse_mago(stdout: str, stderr: str) -> dict:
     diagnostics = []
     for issue in payload.get("issues") or []:
         annotations = issue.get("annotations") or []
-        span = (annotations[0].get("span") if annotations else None) or {}
+        primary = next(
+            (ann for ann in annotations if isinstance(ann, dict) and ann.get("kind") == "Primary"),
+            annotations[0] if annotations and isinstance(annotations[0], dict) else None,
+        )
+        span = (primary.get("span") if primary else None) or {}
         file_id = span.get("file_id") or {}
         start = span.get("start") or {}
         line = start.get("line")

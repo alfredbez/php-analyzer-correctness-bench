@@ -77,6 +77,38 @@ class AdapterTest(unittest.TestCase):
         self.assertEqual({d["code"] for d in parsed["diagnostics"]},
                          {"impossible-type-comparison", "impossible-condition"})
 
+    def test_mago_prefers_primary_annotation_over_leading_secondary(self):
+        payload = {
+            "issues": [
+                {
+                    "level": "Error",
+                    "code": "invalid-argument",
+                    "message": "Mismatch",
+                    "annotations": [
+                        {
+                            "kind": "Secondary",
+                            "span": {
+                                "file_id": {"name": "vendor/other.php", "path": "/bench/vendor/other.php"},
+                                "start": {"offset": 10, "line": 8, "column": 1},
+                            },
+                        },
+                        {
+                            "kind": "Primary",
+                            "span": {
+                                "file_id": {"name": "src/main.php", "path": "/bench/src/main.php"},
+                                "start": {"offset": 40, "line": 15, "column": 5},
+                            },
+                        },
+                    ],
+                }
+            ]
+        }
+        parsed = adapters.parse_mago(json.dumps(payload), "")
+        self.assertIsNone(parsed["tool_error"])
+        self.assertEqual(len(parsed["diagnostics"]), 1)
+        self.assertEqual(parsed["diagnostics"][0]["file"], "src/main.php")
+        self.assertEqual(parsed["diagnostics"][0]["line"], 15)
+
     def test_psalm_noise_is_a_tool_error_not_an_empty_result(self):
         parsed = adapters.parse_psalm("Could not find any composer autoloaders in /bench", "")
         self.assertIsNotNone(parsed["tool_error"])
