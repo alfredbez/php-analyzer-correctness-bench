@@ -62,7 +62,17 @@ class AdapterTest(unittest.TestCase):
         parsed = adapters.parse_mago(fixture("mago-impossible-type.json"), "")
         self.assertEqual(len(parsed["diagnostics"]), 2)
         lines = {diagnostic["line"] for diagnostic in parsed["diagnostics"]}
-        # mago's JSON says 14 for a call that sits on line 15.
+        # mago <= 1.60.2 JSON says 14 (without column) for a call that sits on line 15.
+        self.assertEqual(lines, {15})
+        self.assertEqual({d["code"] for d in parsed["diagnostics"]},
+                         {"impossible-type-comparison", "impossible-condition"})
+
+    def test_mago_keeps_one_based_lines_from_1_61(self):
+        parsed = adapters.parse_mago(fixture("mago-1.61-impossible-type.json"), "")
+        self.assertEqual(parsed["tool_error"], None)
+        self.assertEqual(len(parsed["diagnostics"]), 2)
+        lines = {diagnostic["line"] for diagnostic in parsed["diagnostics"]}
+        # mago >= 1.61.0 JSON emits 1-based line 15 alongside column (#2768, #2769).
         self.assertEqual(lines, {15})
         self.assertEqual({d["code"] for d in parsed["diagnostics"]},
                          {"impossible-type-comparison", "impossible-condition"})

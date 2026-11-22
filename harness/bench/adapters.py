@@ -7,11 +7,13 @@ Every adapter returns:
 Normalisations that are not obvious are documented here with the evidence that
 forced them, because a silent normalisation is how a benchmark starts lying.
 
-* mago JSON reports 0-based lines. ``mago analyze --reporting-format json`` on a
-  fixture whose ``is_int()`` call sits on line 8 returns ``start.line: 7``,
-  while ``mago analyze`` (rich) prints ``8`` in the same run and PHPStan and
-  Psalm both report 8. The adapter therefore adds 1. See
-  ``cases/narrowing/is-int-on-string``.
+* mago JSON changed line numbering in 1.61.0 (#2768, #2769). Mago <= 1.60.2
+  emits 0-based ``start.line`` without ``start.column`` (``start.line: 14`` for
+  line 15 of ``cases/narrowing/is-int-on-string/src/repro.php``), while Mago
+  >= 1.61.0 emits 1-based ``start.line`` alongside ``start.column``
+  (``start.line: 15, start.column: 9``). The adapter therefore adds 1 only when
+  ``start`` omits ``column`` so both historical and current Mago releases report
+  1-based lines matching PHPStan and Psalm.
 """
 
 from __future__ import annotations
@@ -90,12 +92,16 @@ def parse_mago(stdout: str, stderr: str) -> dict:
         annotations = issue.get("annotations") or []
         span = (annotations[0].get("span") if annotations else None) or {}
         file_id = span.get("file_id") or {}
-        line = (span.get("start") or {}).get("line")
+        start = span.get("start") or {}
+        line = start.get("line")
+        normalized_line = None
+        if line is not None:
+            normalized_line = int(line) if "column" in start else int(line) + 1
         diagnostics.append({
             "code": issue.get("code") or "",
             "message": (issue.get("message") or "").strip(),
             "file": _relative(file_id.get("path") or file_id.get("name") or ""),
-            "line": None if line is None else int(line) + 1,  # mago emits 0-based lines
+            "line": normalized_line,
             "severity": (issue.get("level") or "error").lower(),
         })
     return {"diagnostics": diagnostics, "tool_error": None}
