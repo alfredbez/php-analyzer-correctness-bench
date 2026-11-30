@@ -23,9 +23,18 @@ read_url()     { python3 -c "import json;print(json.load(open('$ROOT/tools/versi
 read_upstream(){ python3 -c "import json;print(json.load(open('$ROOT/tools/versions.json'))['tools']['$1']['upstream'])"; }
 
 latest_version() { # upstream repo -> newest release tag without the leading v
-  curl --fail --silent --show-error --location \
-    "https://api.github.com/repos/$(read_upstream "$1")/releases/latest" \
-    | python3 -c "import json,sys;print(json.load(sys.stdin)['tag_name'].lstrip('v'))"
+  local upstream response
+  local args=(--fail --silent --show-error --location)
+  upstream="$(read_upstream "$1")"
+  if [ -n "${GITHUB_TOKEN:-}" ]; then
+    args+=(--header "Authorization: Bearer $GITHUB_TOKEN")
+  fi
+  if ! response="$(curl "${args[@]}" \
+    "https://api.github.com/repos/$upstream/releases/latest")"; then
+    echo "error: failed to resolve latest release for $upstream" >&2
+    return 1
+  fi
+  python3 -c "import json,sys;print(json.load(sys.stdin)['tag_name'].lstrip('v'))" <<<"$response"
 }
 
 want() { # name -> version to install

@@ -30,6 +30,8 @@ jobs:
           coverage: none
 
       - name: Install current stable releases
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: ./tools/install.sh --latest
 
       - name: Run the corpus against the current releases
