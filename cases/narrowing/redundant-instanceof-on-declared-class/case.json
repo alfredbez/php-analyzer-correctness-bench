@@ -20,8 +20,8 @@
     },
     "psalm": {
       "mode": "unsupported",
-      "reason": "Psalm 6.20.0 does not require RedundantCondition on a bare returned instanceof expression. Its standalone InstanceofAnalyzer assigns bool; conditional reconciliation is a separate reporting context. This exclusion concerns warning scope, not whether the expression is semantically always true.",
-      "citation": "https://github.com/vimeo/psalm/blob/6.20.0/src/Psalm/Internal/Analyzer/Statements/Expression/InstanceofAnalyzer.php#L25-L100"
+      "reason": "Psalm 7.27.0 does not require RedundantCondition on a bare returned instanceof expression. Its standalone InstanceofAnalyzer assigns bool; conditional reconciliation is a separate reporting context. The file is 59 lines and contains no RedundantCondition or TypeDoesNotContainType emission. This exclusion concerns warning scope, not whether the expression is semantically always true.",
+      "citation": "https://github.com/vimeo/psalm/blob/7.27.0/src/Psalm/Internal/Analyzer/Statements/Expression/InstanceofAnalyzer.php#L24-L58"
     },
     "mago": {
       "mode": "unsupported",

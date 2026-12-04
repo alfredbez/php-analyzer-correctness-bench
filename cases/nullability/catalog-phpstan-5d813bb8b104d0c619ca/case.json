@@ -33,7 +33,7 @@
       "mode": "clean"
     }
   },
-  "notes": "Clean-room semantic contract derived from the catalog lead, not a copy of its test harness. Runtime controls distinguish successful values from rejected or absent alternatives. This is a behavior comparison, not a recommendation that every precision limitation is product policy. Pinned-tool observations retained without widening expectations: psalm: MixedReturnStatement@7, PossiblyNullReference@5, UndefinedPropertyFetch@7; mago: possible-method-access-on-null@5. Runtime controls pass. These are measured precision or contract-interpretation disagreements, not assertions that the tool should adopt every tested policy.",
+  "notes": "Clean-room semantic contract derived from the catalog lead, not a copy of its test harness. Runtime controls distinguish successful values from rejected or absent alternatives. This is a behavior comparison, not a recommendation that every precision limitation is product policy. Pinned-tool observations were not used to widen expectations: Psalm 6.20.1 reported MixedReturnStatement@7, PossiblyNullReference@5 and UndefinedPropertyFetch@7, which 7.27.0 no longer reports; Mago 1.63.2 reports possible-method-access-on-null@5. Runtime controls pass. These are measured precision or contract-interpretation disagreements, not assertions that the tool should adopt every tested policy.",
   "provenance": {
     "sources": [
       {

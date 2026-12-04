@@ -26,10 +26,11 @@
       "mode": "diagnostics",
       "required": [
         { "code": "ArgumentTypeCoercion", "line": 14, "message_regex": "Closure" },
-        { "code": "ArgumentTypeCoercion", "line": 19, "message_regex": "Closure" }
+        { "code": "InvalidArgument", "line": 19, "message_regex": "Closure" }
       ],
       "forbidden": [
-        { "code": "ArgumentTypeCoercion", "line": 24 }
+        { "code": "ArgumentTypeCoercion", "line": 24 },
+        { "code": "InvalidArgument", "line": 24 }
       ]
     },
     "mago": {
@@ -43,7 +44,7 @@
       ]
     }
   },
-  "notes": "A green row kept as a regression guard: all three analyzers separate callable from Closure and report both the literal string (line 19, a definite violation) and the callable-typed parameter (line 14, where the value may be a string), while line 24 - an actual closure - stays silent for all three. The runtime script also shows that 'phpversion' really is usable as a callable (is_callable and call_user_func), so the case is about the class boundary, not about callability. Psalm calls the line-14 report ArgumentTypeCoercion rather than InvalidArgument, which is its own code for a coerced argument; that is a naming difference, not a disagreement about the fact.",
+  "notes": "A green row kept as a regression guard: all three analyzers separate callable from Closure and report both the literal string (line 19, a definite violation) and the callable-typed parameter (line 14, where the value may be a string), while line 24 - an actual closure - stays silent for all three. The runtime script also shows that 'phpversion' really is usable as a callable (is_callable and call_user_func), so the case is about the class boundary, not about callability. Psalm splits the two: it reports the callable-typed parameter at line 14 as ArgumentTypeCoercion, its code for a value that may need coercion, and the definite string literal at line 19 as InvalidArgument. Psalm 6.20.1 used ArgumentTypeCoercion for both; 7.27.0's split matches the strict_types=1 consequence that 'phpversion' can never reach keep(), so the expected codes follow it and the forbidden pair covers both code names.",
   "provenance": {
     "sources": [
       {

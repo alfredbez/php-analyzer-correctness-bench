@@ -33,7 +33,7 @@
       "mode": "clean"
     }
   },
-  "notes": "Clean-room semantic contract derived from the catalog lead, not a copy of its test harness. Runtime controls distinguish successful values from rejected or absent alternatives. This is a behavior comparison, not a recommendation that every precision limitation is product policy. Pinned-tool observations retained without widening expectations: psalm: LessSpecificReturnStatement@7, MoreSpecificReturnType@5. Runtime controls pass. These are measured precision or contract-interpretation disagreements, not assertions that the tool should adopt every tested policy.",
+  "notes": "Clean-room semantic contract derived from the catalog lead, not a copy of its test harness. Runtime controls distinguish successful values from rejected or absent alternatives. This is a behavior comparison, not a recommendation that every precision limitation is product policy. Pinned-tool observations were not used to widen expectations: Psalm 6.20.1 reported LessSpecificReturnStatement@7 and MoreSpecificReturnType@5, which 7.27.0 no longer reports. Runtime controls pass. These are measured precision or contract-interpretation disagreements, not assertions that the tool should adopt every tested policy.",
   "provenance": {
     "sources": [
       {

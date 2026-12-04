@@ -21,5 +21,5 @@
       ]
     }
   },
-  "notes": "Verified against PHP 8.3.36, PHPStan 2.3.1, Psalm 6.20.1, and Mago 1.60.2."
+  "notes": "Verified against PHP 8.5.12, PHPStan 2.4.0, Psalm 7.27.0, and Mago 1.63.2. Psalm 6.20.1 additionally reported TypeDoesNotContainType@9 on this clean fixture, which 7.27.0 no longer emits."
 }

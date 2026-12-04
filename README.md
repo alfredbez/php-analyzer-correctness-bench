@@ -81,10 +81,10 @@ Cases that require extra files or dependencies are marked for local reproduction
 `comparison.json` is the machine-readable evidence bundle. Failed measurements,
 changed corpora and policy exclusions cannot become fixes or regressions.
 
-The [2026-12-04 Mago 1.63.2 comparison snapshot](results/comparisons/2026-12-04-mago-1.63.2/index.html)
-([markdown summary](results/comparisons/2026-12-04-mago-1.63.2/COMPARISON.md)) measures
+The [2026-12-04 PHPStan 2.4.0 and Psalm 7.27.0 comparison snapshot](results/comparisons/2026-12-04-phpstan-2.4.0-psalm-7.27.0/index.html)
+([markdown summary](results/comparisons/2026-12-04-phpstan-2.4.0-psalm-7.27.0/COMPARISON.md)) measures
 Mago `1.62.0` (`historical`) and Mago `1.63.2` (`stable`) alongside PHPStan
-`2.3.1` and Psalm `6.20.1` across all 155 cases on identical source bytes using
+`2.4.0` and Psalm `7.27.0` across all 155 cases on identical source bytes using
 the native runner (`PHP 8.5.12`). Download the HTML to use it offline.
 
 | Profile | Source | Observed `--version` | Judged | ok | FP | FN | mixed | by-design | skipped | agreement |
@@ -92,13 +92,48 @@ the native runner (`PHP 8.5.12`). Download the HTML to use it offline.
 | Mago 1.62.0 | `1.62.0` | `mago 1.62.0` | 151 | 120 | 17 | 13 | 1 | 3 | 1 | 79.5% |
 | Mago 1.63.2 · stable | `1.63.2` | `mago 1.63.2` | 151 | 120 | 17 | 13 | 1 | 3 | 1 | 79.5% |
 
-- **Fixed on `1.63.2` vs `1.62.0` (0 cases, 0 regressions):**
+The `stable` profile also carries the ordinary analyzer pins:
+
+| Analyzer | Pin | Judged | ok | FP | FN | mixed | by-design | skipped | agreement |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| PHPStan | `2.4.0` | 151 | 138 | 4 | 9 | 0 | 3 | 1 | 91.4% |
+| Psalm | `7.27.0` | 153 | 127 | 16 | 8 | 2 | 1 | 1 | 83.0% |
+| Mago | `1.63.2` | 151 | 120 | 17 | 13 | 1 | 3 | 1 | 79.5% |
+
+- **Analyzer pin bump (PHPStan `2.4.0`, Psalm `7.27.0`): 8 fixes, 2 regressions, 2 reclassifications.**
+  PHPStan `2.4.0` now reports the inherited set-visibility narrowing in
+  `assignability/catalog-psalm-7597f481858da256f914` as `property.setVisibility`
+  and closes that false negative. Psalm `7.27.0` closes seven rows:
+  `arrays/catalog-psalm-540e6672f974be8ec019`,
+  `generics/catalog-phpstan-d2ee700fdda5c0e356e9`,
+  `generics/catalog-psalm-a8cb5b46f221852f2145`,
+  `legacy-patterns/simplexml-element-property-access`,
+  `nullability/catalog-phpstan-3ecb74a1fba6668eac61`,
+  `nullability/catalog-phpstan-5d813bb8b104d0c619ca` and
+  `phpdoc-extensions/catalog-psalm-53ae3931e59580d6f84c`.
+- **Regressed on the new pins (2 cases):**
+  `assignability/catalog-psalm-7597f481858da256f914` gains a Psalm
+  `MissingOverrideAttribute` because Psalm `7.27.0` gates its
+  `ensureOverrideAttribute` check on the analysed PHP version, which it infers
+  from the runtime (8.5) and not from the fixture's declared `>=8.4`.
+  `legacy-patterns/count-on-iterable` moves from a Psalm false negative to
+  `mixed`: `7.27.0` detects the hazard but reports a definite `InvalidArgument`
+  for the whole `iterable` instead of `PossiblyInvalidArgument`, although the
+  array arm is a valid `Countable`. Expectations were not widened in either
+  case.
+- **Reclassified, not relaxed (2 cases):** Psalm `7.27.0` separates
+  `ArgumentTypeCoercion` from `InvalidArgument` at the two sites of
+  `assignability/callable-not-closure` and reports
+  `generics/template-inference-from-argument` as `InvalidArgument` instead of
+  `InvalidScalarArgument`; both renames keep the same line and message, and the
+  forbidden controls were moved to the same codes.
+- **Fixed on Mago `1.63.2` vs `1.62.0` (0 cases, 0 regressions):**
   no case changed verdict. Every case produced the same diagnostics on both
   versions, so 1.63.2 neither closes nor opens a defect here. 1.63.0 renames the
   docblock-only codes (`impossible-*` and `redundant-*` become
   `docblock-type-contradiction` and `redundant-condition-given-docblock-type`);
   no case in this corpus triggers those codes.
-- **Still open on `1.63.2` (31 judged defects):**
+- **Still open on `1.63.2` (31 judged Mago defects):**
   - **False positives (17):** `arrays/catalog-phpstan-3df530270084e3d904a0`, `assignability/catalog-phpstan-abc5fa1b77dc14531ca8`, `callables/catalog-phpstan-554b2c43131257c0d354`, `callables/catalog-phpstan-6931357e80bcf4ac18ca`, `callables/catalog-phpstan-71ff2ec3ba7e1627cfa7`, `enums/try-from-result-nullability`, `generics/catalog-phpstan-28d71ec402e5aaedb00e`, `legacy-patterns/catalog-mago-af46b0f735b875e1a546`, `legacy-patterns/catalog-psalm-6c129980869ba963c7aa`, `legacy-patterns/out-parameter-undefined-variable`, `narrowing/catalog-phpstan-13d11cb24c0ac0aec4c0`, `narrowing/catalog-phpstan-2a3506b6815e78d94aa5`, `narrowing/catalog-psalm-de14e6754f8edfa65da8`, `nullability/catalog-phpstan-3df7186a1b833d024d52`, `nullability/catalog-phpstan-5d813bb8b104d0c619ca`, `nullability/catalog-phpstan-d1f39552939e65fa35c3`, `nullability/catalog-phpstan-f1455a36807cc2badc75`.
   - **False negatives (13):** `arrays/catalog-psalm-13be39b2d9591fa1a9e5`, `arrays/catalog-psalm-59b1c78bfa12967fb1ac`, `assignability/catalog-psalm-2ed1be42908ccc536dd5`, `assignability/static-private-property-access`, `dead-code/catch-never-thrown-in-union`, `dead-code/unreachable-after-exhaustive-elseif`, `generics/trait-generic-base-class-argument-type`, `nullability/catalog-psalm-c517a982a06f57ea084b`, `phpdoc-extensions/catalog-mago-d86bc7b7eabe71006e0c`, `phpdoc-extensions/catalog-psalm-2d4ae8911311e23b45da`, `phpdoc-extensions/catalog-psalm-7a3fdc7ca8bd3d5091c3`, `phpdoc-extensions/catalog-psalm-a02980c52843949bdecb`, `phpdoc-extensions/param-tag-missing-variable`.
   - **Mixed (1):** `narrowing/catalog-psalm-cd294fcb8e014ab18e3e`.
@@ -107,6 +142,8 @@ the native runner (`PHP 8.5.12`). Download the HTML to use it offline.
   - **Skipped on native PHP 8.5.12 (1):** `nullability/catalog-phpstan-0f19731e70a569c020bd`.
 
 Earlier snapshots (such as the
+[2026-12-04 Mago 1.63.2 comparison snapshot](results/comparisons/2026-12-04-mago-1.63.2/index.html),
+the
 [2026-11-30 Mago 1.62.0 comparison snapshot](results/comparisons/2026-11-30-mago-1.62.0/index.html)
 and the
 [2026-10-18 expanded review snapshot](results/comparisons/2026-10-18-expanded-review/index.html))
@@ -114,7 +151,7 @@ remain available for audit, including classifications corrected after additional
 source or configuration evidence. GitHub Actions runs also produce downloadable
 offline reports.
 
-GitHub Pages rebuilds the 2026-12-04 reviewed snapshot with the current report template.
+GitHub Pages rebuilds the 2026-12-04 PHPStan 2.4.0 and Psalm 7.27.0 reviewed snapshot with the current report template.
 It deploys only the generated HTML, not the repository, runtime artifacts or
 internal state. New measurements need review before replacing that snapshot.
 

@@ -33,7 +33,7 @@
       "mode": "clean"
     }
   },
-  "notes": "Clean-room semantic contract derived from the catalog lead, not a copy of its test harness. Runtime controls distinguish successful values from rejected or absent alternatives. This is a behavior comparison, not a recommendation that every precision limitation is product policy. The checked generic value is returned to an observable typed consumer rather than communicated by a vendor-specific assertion. This measures generic substitution and equality refinement, not competitor annotation support. Pinned-tool observations retained without widening expectations: psalm: MixedReturnStatement@11. Runtime controls pass. These are measured precision or contract-interpretation disagreements, not assertions that the tool should adopt every tested policy.",
+  "notes": "Clean-room semantic contract derived from the catalog lead, not a copy of its test harness. Runtime controls distinguish successful values from rejected or absent alternatives. This is a behavior comparison, not a recommendation that every precision limitation is product policy. The checked generic value is returned to an observable typed consumer rather than communicated by a vendor-specific assertion. This measures generic substitution and equality refinement, not competitor annotation support. Pinned-tool observations were not used to widen expectations: Psalm 6.20.1 reported MixedReturnStatement@11, which 7.27.0 no longer reports. Runtime controls pass. These are measured precision or contract-interpretation disagreements, not assertions that the tool should adopt every tested policy.",
   "provenance": {
     "sources": [
       {

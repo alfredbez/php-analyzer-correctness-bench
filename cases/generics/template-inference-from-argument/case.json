@@ -24,10 +24,10 @@
     "psalm": {
       "mode": "diagnostics",
       "required": [
-        { "code": "InvalidScalarArgument", "line": 21, "message_regex": "strlen" }
+        { "code": "InvalidArgument", "line": 21, "message_regex": "strlen" }
       ],
       "forbidden": [
-        { "code": "InvalidScalarArgument", "line": 26 }
+        { "code": "InvalidArgument", "line": 26 }
       ]
     },
     "mago": {
@@ -40,7 +40,7 @@
       ]
     }
   },
-  "notes": "A green row kept as a regression guard: all three analyzers resolve T from the argument and report that the int reaches strlen. The forbidden predicate on line 26 is the asymmetric control - the same generic call with a string argument must stay silent, so a tool cannot pass by reporting argument errors unconditionally. The runtime script proves the value identity (identity(5) is 5) and the strict-mode consequence (strlen(identity(5)) throws a TypeError) rather than relying on a tool's inference. The template identity pattern is the one PHPStan's own fixture documents in tests/PHPStan/Analyser/nsrt/generics.php (line 13-15 of that file, pinned commit in provenance); this fixture is not a copy of it.",
+  "notes": "A green row kept as a regression guard: all three analyzers resolve T from the argument and report that the int reaches strlen. The forbidden predicate on line 26 is the asymmetric control - the same generic call with a string argument must stay silent, so a tool cannot pass by reporting argument errors unconditionally. The runtime script proves the value identity (identity(5) is 5) and the strict-mode consequence (strlen(identity(5)) throws a TypeError) rather than relying on a tool's inference. The template identity pattern is the one PHPStan's own fixture documents in tests/PHPStan/Analyser/nsrt/generics.php (line 13-15 of that file, pinned commit in provenance); this fixture is not a copy of it. Psalm 7.27.0 reports the strict-mode mismatch as InvalidArgument instead of InvalidScalarArgument, with the same line and message; the line-26 control is checked against the same code.",
   "provenance": {
     "sources": [
       {

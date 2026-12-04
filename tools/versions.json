@@ -6,14 +6,14 @@
   },
   "tools": {
     "phpstan": {
-      "version": "2.3.1",
+      "version": "2.4.0",
       "url": "https://github.com/phpstan/phpstan/releases/download/{version}/phpstan.phar",
       "binary": "tools/bin/phpstan.phar",
       "invocation": "php {binary} analyse --no-progress --error-format=json --level={level} --autoload-file={autoload} {targets}",
       "upstream": "phpstan/phpstan"
     },
     "psalm": {
-      "version": "6.20.1",
+      "version": "7.27.0",
       "url": "https://github.com/vimeo/psalm/releases/download/{version}/psalm.phar",
       "binary": "tools/bin/psalm.phar",
       "invocation": "php {binary} --no-cache --output-format=json --no-progress --config={config}",
