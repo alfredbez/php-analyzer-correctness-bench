@@ -3,16 +3,16 @@
   "profiles": [
     {
       "id": "historical",
-      "label": "Mago 1.62.0",
+      "label": "Mago 1.63.2",
       "kind": "release",
-      "ref": "1.62.0",
-      "binary": "tools/bin/mago-1.62.0"
+      "ref": "1.63.2",
+      "binary": "tools/bin/mago-1.63.2"
     },
     {
       "id": "stable",
-      "label": "Mago 1.63.2 · stable",
+      "label": "Mago 1.64.0 · stable",
       "kind": "release",
-      "ref": "1.63.2",
+      "ref": "1.64.0",
       "binary": "tools/bin/mago"
     }
   ]
