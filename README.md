@@ -81,40 +81,39 @@ Cases that require extra files or dependencies are marked for local reproduction
 `comparison.json` is the machine-readable evidence bundle. Failed measurements,
 changed corpora and policy exclusions cannot become fixes or regressions.
 
-The [2026-12-05 Mago 1.64.0 comparison snapshot](results/comparisons/2026-12-05-mago-1.64.0/index.html)
-([markdown summary](results/comparisons/2026-12-05-mago-1.64.0/COMPARISON.md)) measures
-Mago `1.63.2` (`historical`) and Mago `1.64.0` (`stable`) alongside PHPStan
-`2.4.0` and Psalm `7.27.0` across all 155 cases on identical source bytes using
+The [2026-12-06 Mago 1.65.0 and Psalm 7.28.0 comparison snapshot](results/comparisons/2026-12-06-mago-1.65.0-psalm-7.28.0/index.html)
+([markdown summary](results/comparisons/2026-12-06-mago-1.65.0-psalm-7.28.0/COMPARISON.md)) measures
+Mago `1.64.0` (`historical`) and Mago `1.65.0` (`stable`) alongside PHPStan
+`2.4.0` and Psalm `7.28.0` across all 155 cases on identical source bytes using
 the Docker runner (`php:8.5-cli`, `PHP 8.5.13`). Download the HTML to use it offline.
 
 | Profile | Source | Observed `--version` | Judged | ok | FP | FN | mixed | by-design | skipped | agreement |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Mago 1.63.2 | `1.63.2` | `mago 1.63.2` | 151 | 120 | 17 | 13 | 1 | 3 | 1 | 79.5% |
-| Mago 1.64.0 · stable | `1.64.0` | `mago 1.64.0` | 151 | 121 | 16 | 13 | 1 | 3 | 1 | 80.1% |
+| Mago 1.64.0 | `1.64.0` | `mago 1.64.0` | 151 | 121 | 16 | 13 | 1 | 3 | 1 | 80.1% |
+| Mago 1.65.0 · stable | `1.65.0` | `mago 1.65.0` | 151 | 121 | 16 | 13 | 1 | 3 | 1 | 80.1% |
 
 The `stable` profile also carries the ordinary analyzer pins:
 
 | Analyzer | Pin | Judged | ok | FP | FN | mixed | by-design | skipped | agreement |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | PHPStan | `2.4.0` | 151 | 138 | 4 | 9 | 0 | 3 | 1 | 91.4% |
-| Psalm | `7.27.0` | 153 | 127 | 16 | 8 | 2 | 1 | 1 | 83.0% |
-| Mago | `1.64.0` | 151 | 121 | 16 | 13 | 1 | 3 | 1 | 80.1% |
+| Psalm | `7.28.0` | 153 | 127 | 16 | 8 | 2 | 1 | 1 | 83.0% |
+| Mago | `1.65.0` | 151 | 121 | 16 | 13 | 1 | 3 | 1 | 80.1% |
 
-- **Fixed on Mago `1.64.0` vs `1.63.2` (1 case, 0 regressions):**
-  `legacy-patterns/catalog-psalm-6c129980869ba963c7aa` (`false_positive` → `ok`).
-  Mago `1.64.0` (`carthage-software/mago#2911`) no longer reports
-  `non-existent-property@7` on a dynamic property assignment to a class marked
-  with `#[AllowDynamicProperties]`. PHPStan `2.4.0` and Psalm `7.27.0` verdicts
-  are unchanged from the `2026-12-04` pin update.
-- **Still open on `1.64.0` (30 judged Mago defects):**
+- **Changes on Mago `1.65.0` vs `1.64.0` and Psalm `7.28.0` vs `7.27.0` (0 fixes, 0 regressions):**
+  no case changed verdict or emitted diagnostics on any analyzer compared with the
+  `2026-12-05` snapshot (`PHPStan 2.4.0`, `Psalm 7.27.0`, `Mago 1.64.0`).
+- **Still open on `1.65.0` (30 judged Mago defects):**
   - **False positives (16):** `arrays/catalog-phpstan-3df530270084e3d904a0`, `assignability/catalog-phpstan-abc5fa1b77dc14531ca8`, `callables/catalog-phpstan-554b2c43131257c0d354`, `callables/catalog-phpstan-6931357e80bcf4ac18ca`, `callables/catalog-phpstan-71ff2ec3ba7e1627cfa7`, `enums/try-from-result-nullability`, `generics/catalog-phpstan-28d71ec402e5aaedb00e`, `legacy-patterns/catalog-mago-af46b0f735b875e1a546`, `legacy-patterns/out-parameter-undefined-variable`, `narrowing/catalog-phpstan-13d11cb24c0ac0aec4c0`, `narrowing/catalog-phpstan-2a3506b6815e78d94aa5`, `narrowing/catalog-psalm-de14e6754f8edfa65da8`, `nullability/catalog-phpstan-3df7186a1b833d024d52`, `nullability/catalog-phpstan-5d813bb8b104d0c619ca`, `nullability/catalog-phpstan-d1f39552939e65fa35c3`, `nullability/catalog-phpstan-f1455a36807cc2badc75`.
   - **False negatives (13):** `arrays/catalog-psalm-13be39b2d9591fa1a9e5`, `arrays/catalog-psalm-59b1c78bfa12967fb1ac`, `assignability/catalog-psalm-2ed1be42908ccc536dd5`, `assignability/static-private-property-access`, `dead-code/catch-never-thrown-in-union`, `dead-code/unreachable-after-exhaustive-elseif`, `generics/trait-generic-base-class-argument-type`, `nullability/catalog-psalm-c517a982a06f57ea084b`, `phpdoc-extensions/catalog-mago-d86bc7b7eabe71006e0c`, `phpdoc-extensions/catalog-psalm-2d4ae8911311e23b45da`, `phpdoc-extensions/catalog-psalm-7a3fdc7ca8bd3d5091c3`, `phpdoc-extensions/catalog-psalm-a02980c52843949bdecb`, `phpdoc-extensions/param-tag-missing-variable`.
   - **Mixed (1):** `narrowing/catalog-psalm-cd294fcb8e014ab18e3e`.
-- **Excluded on `1.64.0` (4 cases):**
+- **Excluded on `1.65.0` (4 cases):**
   - **By-design divergences (3):** `dead-code/catch-never-thrown`, `narrowing/negated-instanceof-unrelated-class`, `narrowing/redundant-instanceof-on-declared-class`.
   - **Skipped on PHP 8.5.13 (1):** `nullability/catalog-phpstan-0f19731e70a569c020bd`.
 
 Earlier snapshots (such as the
+[2026-12-05 Mago 1.64.0 comparison snapshot](results/comparisons/2026-12-05-mago-1.64.0/index.html),
+the
 [2026-12-04 PHPStan 2.4.0 and Psalm 7.27.0 comparison snapshot](results/comparisons/2026-12-04-phpstan-2.4.0-psalm-7.27.0/index.html),
 the
 [2026-12-04 Mago 1.63.2 comparison snapshot](results/comparisons/2026-12-04-mago-1.63.2/index.html),
@@ -126,7 +125,7 @@ remain available for audit, including classifications corrected after additional
 source or configuration evidence. GitHub Actions runs also produce downloadable
 offline reports.
 
-GitHub Pages rebuilds the 2026-12-05 Mago 1.64.0 reviewed snapshot with the current report template.
+GitHub Pages rebuilds the 2026-12-06 Mago 1.65.0 and Psalm 7.28.0 reviewed snapshot with the current report template.
 It deploys only the generated HTML, not the repository, runtime artifacts or
 internal state. New measurements need review before replacing that snapshot.
 
