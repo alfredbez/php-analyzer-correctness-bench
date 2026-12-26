@@ -33,7 +33,7 @@
       "mode": "clean"
     }
   },
-  "notes": "Clean-room semantic contract derived from the catalog lead, not a copy of its test harness. Runtime controls distinguish successful values from rejected or absent alternatives. This is a behavior comparison, not a recommendation that every precision limitation is product policy. Pinned-tool observations retained without widening expectations: psalm: MissingClosureParamType@10, MixedArgument@10; mago: mixed-argument@10. Runtime controls pass. These are measured precision or contract-interpretation disagreements, not assertions that the tool should adopt every tested policy.",
+  "notes": "Clean-room semantic contract derived from the catalog lead, not a copy of its test harness. Runtime controls distinguish successful values from rejected or absent alternatives. This is a behavior comparison, not a recommendation that every precision limitation is product policy. Pinned-tool observations retained without widening expectations: psalm: MissingClosureParamType@10, MixedArgument@10; Mago 1.65.0: mixed-argument@10. Mago 1.70.0 accepts the callback. Runtime controls pass. These are measured precision or contract-interpretation disagreements, not assertions that the tool should adopt every tested policy.",
   "provenance": {
     "sources": [
       {

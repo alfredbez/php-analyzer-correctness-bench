@@ -33,10 +33,18 @@
       "mode": "clean"
     },
     "mago": {
-      "mode": "clean"
+      "mode": "clean",
+      "allowed": [
+        {
+          "code": "unevaluated-code",
+          "line": 10,
+          "file": "src/repro.php",
+          "reason": "Both final-class alternatives return in the switch. The fallback throw is genuinely unreachable."
+        }
+      ]
     }
   },
-  "notes": "The local source is a lead, not an oracle. Fixture and deterministic controls are re-derived from PHP semantics. Constant-condition diagnostics measure broad behavior, not a recommendation that every redundancy deserves a product warning. Measured with PHP 8.3.35, PHPStan 2.3.1, Psalm 6.20.0 and Mago 1.57.0. phpstan agrees with the scoped expectation; psalm agrees with the scoped expectation; mago false_positive: unexpected diagnostic(s): non-existent-method@7, non-existent-method@8.",
+  "notes": "The local source is a lead, not an oracle. Fixture and deterministic controls are re-derived from PHP semantics. Constant-condition diagnostics measure broad behavior, not a recommendation that every redundancy deserves a product warning. Measured with PHP 8.3.35, PHPStan 2.3.1, Psalm 6.20.0 and Mago 1.57.0. phpstan agrees with the scoped expectation; psalm agrees with the scoped expectation; mago false_positive: unexpected diagnostic(s): non-existent-method@7, non-existent-method@8. Mago 1.70.0 correctly flags only the unreachable fallback, as PHPStan does.",
   "provenance": {
     "sources": [
       {
