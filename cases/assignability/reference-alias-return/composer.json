@@ -1,0 +1,8 @@
+{
+  "name": "bench/assignability-reference-alias-return",
+  "description": "Reassigning either name of a PHP reference changes the other name's return type",
+  "type": "project",
+  "license": "MIT",
+  "require": { "php": ">=8.1" },
+  "autoload": { "files": ["src/repro.php"] }
+}

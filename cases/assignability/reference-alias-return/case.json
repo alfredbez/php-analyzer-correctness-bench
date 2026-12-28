@@ -1,0 +1,29 @@
+{
+  "id": "assignability/reference-alias-return",
+  "title": "Writing null through either name of a reference invalidates an int return",
+  "domain": "assignability",
+  "rule_class": "return.type",
+  "php": { "min": "8.1" },
+  "targets": ["src"],
+  "ground_truth": {
+    "basis": "runtime_proof",
+    "statement": "After binding two variable names by reference, assigning null through either name also changes the other. Both functions return null despite their int declarations, so PHP throws a TypeError at each return.",
+    "runtime_script": "runtime/check.php"
+  },
+  "expect": {
+    "phpstan": { "mode": "diagnostics", "required": [
+      { "code": "return.type", "line": 13, "file": "src/repro.php" },
+      { "code": "return.type", "line": 22, "file": "src/repro.php" }
+    ] },
+    "psalm": { "mode": "diagnostics", "required": [
+      { "code": "InvalidNullableReturnType", "line": 7, "file": "src/repro.php" },
+      { "code": "InvalidNullableReturnType", "line": 16, "file": "src/repro.php" },
+      { "code": "NullableReturnStatement", "line": 13, "file": "src/repro.php" },
+      { "code": "NullableReturnStatement", "line": 22, "file": "src/repro.php" }
+    ] },
+    "mago": { "mode": "diagnostics", "required": [
+      { "code": "invalid-return-statement", "line": 13, "file": "src/repro.php" },
+      { "code": "invalid-return-statement", "line": 22, "file": "src/repro.php" }
+    ] }
+  }
+}
