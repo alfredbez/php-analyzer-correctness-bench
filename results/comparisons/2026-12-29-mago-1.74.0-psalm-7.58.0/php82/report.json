@@ -1,0 +1,207 @@
+{
+  "meta": {
+    "run_id": "php82",
+    "started": "2026-12-29T08:47:29Z",
+    "runner": "docker",
+    "image": "php:8.2-cli",
+    "php_version": "8.2.36",
+    "tools": {
+      "phpstan": "PHPStan - PHP Static Analysis Tool 2.4.1",
+      "psalm": "Psalm 7.58.0@efe7d3f0782eee44f492459d9762e5baec21a38b",
+      "mago": "mago 1.74.0"
+    },
+    "tool_sha256": {
+      "phpstan": "cffaef13a39181cf196706da6540a9a987430306716044860cb04677d5406690",
+      "psalm": "8c6d8f5026fc059ebc2f350ec36f91068996591950a7996e4c76cf1ca783b61b",
+      "mago": "0bb9d4019462567a54e6a84a590f684775920d89c70bb6e6b16f9793f1e6e65e"
+    },
+    "corpus_fingerprint": "28a6ab2ef44bf2cbd139f66f7c6b69320c1b3bc80a5bb58c9a21de1b6c269227",
+    "pins": {
+      "phpstan": {
+        "version": "2.4.1",
+        "url": "https://github.com/phpstan/phpstan/releases/download/{version}/phpstan.phar",
+        "binary": "tools/bin/phpstan.phar",
+        "invocation": "php {binary} analyse --no-progress --error-format=json --level={level} --autoload-file={autoload} {targets}",
+        "upstream": "phpstan/phpstan"
+      },
+      "psalm": {
+        "version": "7.58.0",
+        "url": "https://github.com/vimeo/psalm/releases/download/{version}/psalm.phar",
+        "binary": "tools/bin/psalm.phar",
+        "invocation": "php {binary} --no-cache --output-format=json --no-progress --config={config}",
+        "upstream": "vimeo/psalm"
+      },
+      "mago": {
+        "version": "1.74.0",
+        "url": "https://github.com/carthage-software/mago/releases/download/{version}/mago-{version}-x86_64-unknown-linux-gnu.tar.gz",
+        "binary": "tools/bin/mago",
+        "invocation": "{binary} analyze --reporting-format json --reporting-target stdout {targets}",
+        "upstream": "carthage-software/mago"
+      }
+    },
+    "case_count": 1,
+    "criterion_count": 1,
+    "valid_cases": 1,
+    "selected": [
+      "nullability/catalog-phpstan-0f19731e70a569c020bd"
+    ],
+    "runtime_proven": 1,
+    "runtime_proof_failed": []
+  },
+  "cases": [
+    {
+      "case": "nullability/catalog-phpstan-0f19731e70a569c020bd",
+      "domain": "nullability",
+      "rule_class": "return.type",
+      "basis": "runtime_proof",
+      "path": "cases/nullability/catalog-phpstan-0f19731e70a569c020bd",
+      "results": {
+        "phpstan": {
+          "case": "nullability/catalog-phpstan-0f19731e70a569c020bd",
+          "tool": "phpstan",
+          "verdict": "ok",
+          "detail": "",
+          "missing": [],
+          "unexpected": [],
+          "acknowledged": [],
+          "diagnostics": [],
+          "exit_code": 0,
+          "duration_s": 4.059,
+          "php": "8.2.36"
+        },
+        "psalm": {
+          "case": "nullability/catalog-phpstan-0f19731e70a569c020bd",
+          "tool": "psalm",
+          "verdict": "ok",
+          "detail": "",
+          "missing": [],
+          "unexpected": [],
+          "acknowledged": [],
+          "diagnostics": [],
+          "exit_code": 0,
+          "duration_s": 2.626,
+          "php": "8.2.36"
+        },
+        "mago": {
+          "case": "nullability/catalog-phpstan-0f19731e70a569c020bd",
+          "tool": "mago",
+          "verdict": "false_positive",
+          "detail": "unexpected diagnostic(s): impossible-condition@6, redundant-comparison@6",
+          "missing": [],
+          "unexpected": [
+            "impossible-condition@6",
+            "redundant-comparison@6"
+          ],
+          "acknowledged": [],
+          "diagnostics": [
+            {
+              "code": "redundant-comparison",
+              "message": "Redundant `===` comparison: left-hand side is never identical to right-hand side.",
+              "file": "cases/nullability/catalog-phpstan-0f19731e70a569c020bd/src/repro.php",
+              "line": 6,
+              "severity": "help"
+            },
+            {
+              "code": "impossible-condition",
+              "message": "Redundant ternary operator: condition is always falsy.",
+              "file": "cases/nullability/catalog-phpstan-0f19731e70a569c020bd/src/repro.php",
+              "line": 6,
+              "severity": "warning"
+            }
+          ],
+          "exit_code": 0,
+          "duration_s": 0.441,
+          "php": "8.2.36"
+        }
+      },
+      "runtime_proof": {
+        "script": "runtime/check.php",
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": "",
+        "confirmed": true
+      }
+    }
+  ],
+  "summary": {
+    "mago": {
+      "ok": 0,
+      "false_positive": 1,
+      "false_negative": 0,
+      "mixed": 0,
+      "divergence": 0,
+      "tool_error": 0,
+      "case_error": 0,
+      "skipped": 0,
+      "judged": 1,
+      "cases": 1,
+      "agreement": 0.0,
+      "defects": 1,
+      "by_domain": {
+        "nullability": {
+          "ok": 0,
+          "false_positive": 1,
+          "false_negative": 0,
+          "mixed": 0,
+          "divergence": 0,
+          "tool_error": 0,
+          "case_error": 0,
+          "skipped": 0
+        }
+      }
+    },
+    "phpstan": {
+      "ok": 1,
+      "false_positive": 0,
+      "false_negative": 0,
+      "mixed": 0,
+      "divergence": 0,
+      "tool_error": 0,
+      "case_error": 0,
+      "skipped": 0,
+      "judged": 1,
+      "cases": 1,
+      "agreement": 100.0,
+      "defects": 0,
+      "by_domain": {
+        "nullability": {
+          "ok": 1,
+          "false_positive": 0,
+          "false_negative": 0,
+          "mixed": 0,
+          "divergence": 0,
+          "tool_error": 0,
+          "case_error": 0,
+          "skipped": 0
+        }
+      }
+    },
+    "psalm": {
+      "ok": 1,
+      "false_positive": 0,
+      "false_negative": 0,
+      "mixed": 0,
+      "divergence": 0,
+      "tool_error": 0,
+      "case_error": 0,
+      "skipped": 0,
+      "judged": 1,
+      "cases": 1,
+      "agreement": 100.0,
+      "defects": 0,
+      "by_domain": {
+        "nullability": {
+          "ok": 1,
+          "false_positive": 0,
+          "false_negative": 0,
+          "mixed": 0,
+          "divergence": 0,
+          "tool_error": 0,
+          "case_error": 0,
+          "skipped": 0
+        }
+      }
+    }
+  },
+  "divergences": []
+}
